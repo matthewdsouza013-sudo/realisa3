@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - General Knowledge Quiz</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">📊</div>
+            <h1>Admin Dashboard</h1>
+            <p class="subtitle">General Knowledge Quiz Analytics</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number"><%= stats.total_attempts || 0 %></div>
+                <div class="stat-label">Total Attempts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number"><%= stats.unique_users || 0 %></div>
+                <div class="stat-label">Unique Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number"><%= stats.average_score ? Math.round(stats.average_score * 10) / 10 : 0 %></div>
+                <div class="stat-label">Average Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number"><%= stats.highest_score || 0 %></div>
+                <div class="stat-label">Highest Score</div>
+            </div>
+        </div>
+        
+        <div class="leaderboard">
+            <h2>🏆 Quiz Leaderboard</h2>
+            
+            <% if (results && results.length > 0) { %>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Score</th>
+                                <th>Percentage</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% 
+                            let rank = 1;
+                            results.forEach(row => {
+                                const percentage = Math.round((row.score / row.total_questions) * 100);
+                                let scoreClass = '';
+                                
+                                if (percentage >= 90) {
+                                    scoreClass = 'score-excellent';
+                                } else if (percentage >= 80) {
+                                    scoreClass = 'score-good';
+                                } else if (percentage >= 60) {
+                                    scoreClass = 'score-fair';
+                                } else {
+                                    scoreClass = 'score-poor';
+                                }
+                            %>
+                            <tr>
+                                <td class="rank">#<%= rank %></td>
+                                <td><%= row.username %></td>
+                                <td><%= row.email %></td>
+                                <td class="score <%= scoreClass %>">
+                                    <%= row.score %>/<%= row.total_questions %>
+                                </td>
+                                <td class="percentage"><%= percentage %>%</td>
+                                <td><%= new Date(row.created_at).toLocaleDateString('en-US', { 
+                                    month: 'short', 
+                                    day: 'numeric', 
+                                    year: 'numeric',
+                                    hour: 'numeric',
+                                    minute: '2-digit'
+                                }) %></td>
+                            </tr>
+                            <% 
+                            rank++;
+                            }); 
+                            %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div class="no-data">
+                    <p>No quiz attempts found. Users need to complete the quiz first.</p>
+                </div>
+            <% } %>
+        </div>
+        
+        <div class="btn-container">
+            <a href="/" class="btn btn-primary">Back to Home</a>
+            <a href="/login" class="btn btn-secondary">Login Page</a>
+        </div>
+    </div>
+</body>
+</html>

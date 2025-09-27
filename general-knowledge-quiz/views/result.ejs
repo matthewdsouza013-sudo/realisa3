@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - General Knowledge Quiz</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🎉</div>
+        <h1>Quiz Completed!</h1>
+        <p class="username">Hi <%= username %>!</p>
+        
+        <div class="score-container">
+            <div class="score-main"><%= score %>/<%= totalQuestions %></div>
+            <div class="score-details"><%= percentage %>% Correct</div>
+            <div class="grade" style="color: <%= gradeColor %>"><%= grade %></div>
+        </div>
+        
+        <div class="results-summary">
+            <h3>📊 Detailed Results</h3>
+            <%
+            const questionTexts = {
+                "q1": "What is the largest planet in our solar system?",
+                "q2": "Who painted the Mona Lisa?",
+                "q3": "What is the capital of Australia?",
+                "q4": "Which element has the chemical symbol 'O'?",
+                "q5": "In which year did World War II end?",
+                "q6": "What is the smallest country in the world?",
+                "q7": "Who wrote 'Romeo and Juliet'?",
+                "q8": "What is the speed of light in vacuum?",
+                "q9": "Which ocean is the largest?",
+                "q10": "What is the currency of Japan?"
+            };
+            
+            Object.keys(answers).forEach(q => {
+                const correct = answers[q];
+                const userAnswer = userAnswers[q];
+                const isCorrect = userAnswer === correct;
+                const questionNum = q.substring(1);
+            %>
+                <div class="question-result">
+                    <div class="question-text">
+                        Q<%= questionNum %>: <%= questionTexts[q] %>
+                    </div>
+                    <div class="answer-status">
+                        <% if (isCorrect) { %>
+                            <span class="status-icon">✅</span>
+                            <span class="correct">Correct</span>
+                        <% } else { %>
+                            <span class="status-icon">❌</span>
+                            <span class="incorrect">Incorrect</span>
+                        <% } %>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+        
+        <div class="btn-container">
+            <a href="/login" class="btn btn-primary">Take Quiz Again</a>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+        
+        <div class="stats">
+            <h4>📈 Performance Summary</h4>
+            <p>
+                <% if (percentage >= 80) { %>
+                    Outstanding performance! You have excellent general knowledge.
+                <% } else if (percentage >= 60) { %>
+                    Good job! You have solid general knowledge with room for improvement.
+                <% } else { %>
+                    Keep learning! General knowledge improves with practice and curiosity.
+                <% } %>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

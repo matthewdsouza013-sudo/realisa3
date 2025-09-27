@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge Quiz</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🧠</div>
+            <h1>General Knowledge Quiz</h1>
+            <p class="welcome">Welcome, <%= username %>! 🎉</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        
+        <div class="question-counter">
+            Answer all 10 questions to complete the quiz
+        </div>
+        
+        <form method="post" action="/quiz" onsubmit="return validateForm()" class="quiz-form">
+            
+            <div class="question">
+                <h3>1. What is the largest planet in our solar system?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q1a" name="q1" value="Earth">
+                        <label for="q1a">Earth</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q1b" name="q1" value="Jupiter">
+                        <label for="q1b">Jupiter</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q1c" name="q1" value="Saturn">
+                        <label for="q1c">Saturn</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q1d" name="q1" value="Neptune">
+                        <label for="q1d">Neptune</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>2. Who painted the Mona Lisa?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q2a" name="q2" value="Vincent van Gogh">
+                        <label for="q2a">Vincent van Gogh</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q2b" name="q2" value="Leonardo da Vinci">
+                        <label for="q2b">Leonardo da Vinci</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q2c" name="q2" value="Pablo Picasso">
+                        <label for="q2c">Pablo Picasso</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q2d" name="q2" value="Michelangelo">
+                        <label for="q2d">Michelangelo</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>3. What is the capital of Australia?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q3a" name="q3" value="Sydney">
+                        <label for="q3a">Sydney</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q3b" name="q3" value="Melbourne">
+                        <label for="q3b">Melbourne</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q3c" name="q3" value="Canberra">
+                        <label for="q3c">Canberra</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q3d" name="q3" value="Perth">
+                        <label for="q3d">Perth</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>4. Which element has the chemical symbol 'O'?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q4a" name="q4" value="Gold">
+                        <label for="q4a">Gold</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q4b" name="q4" value="Oxygen">
+                        <label for="q4b">Oxygen</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q4c" name="q4" value="Osmium">
+                        <label for="q4c">Osmium</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q4d" name="q4" value="Oganesson">
+                        <label for="q4d">Oganesson</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>5. In which year did World War II end?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q5a" name="q5" value="1944">
+                        <label for="q5a">1944</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q5b" name="q5" value="1945">
+                        <label for="q5b">1945</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q5c" name="q5" value="1946">
+                        <label for="q5c">1946</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q5d" name="q5" value="1947">
+                        <label for="q5d">1947</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>6. What is the smallest country in the world?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q6a" name="q6" value="Monaco">
+                        <label for="q6a">Monaco</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q6b" name="q6" value="Vatican City">
+                        <label for="q6b">Vatican City</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q6c" name="q6" value="Liechtenstein">
+                        <label for="q6c">Liechtenstein</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q6d" name="q6" value="San Marino">
+                        <label for="q6d">San Marino</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>7. Who wrote 'Romeo and Juliet'?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q7a" name="q7" value="Charles Dickens">
+                        <label for="q7a">Charles Dickens</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q7b" name="q7" value="William Shakespeare">
+                        <label for="q7b">William Shakespeare</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q7c" name="q7" value="Jane Austen">
+                        <label for="q7c">Jane Austen</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q7d" name="q7" value="Mark Twain">
+                        <label for="q7d">Mark Twain</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>8. What is the speed of light in vacuum?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q8a" name="q8" value="300,000 km/s">
+                        <label for="q8a">300,000 km/s</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q8b" name="q8" value="150,000 km/s">
+                        <label for="q8b">150,000 km/s</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q8c" name="q8" value="450,000 km/s">
+                        <label for="q8c">450,000 km/s</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q8d" name="q8" value="600,000 km/s">
+                        <label for="q8d">600,000 km/s</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>9. Which ocean is the largest?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q9a" name="q9" value="Atlantic">
+                        <label for="q9a">Atlantic</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q9b" name="q9" value="Pacific">
+                        <label for="q9b">Pacific</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q9c" name="q9" value="Indian">
+                        <label for="q9c">Indian</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q9d" name="q9" value="Arctic">
+                        <label for="q9d">Arctic</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>10. What is the currency of Japan?</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q10a" name="q10" value="Won">
+                        <label for="q10a">Won</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q10b" name="q10" value="Yen">
+                        <label for="q10b">Yen</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q10c" name="q10" value="Yuan">
+                        <label for="q10c">Yuan</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q10d" name="q10" value="Baht">
+                        <label for="q10d">Baht</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit Quiz</button>
+        </form>
+        
+        <div class="logout-link">
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <script src="/js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Already Submitted - General Knowledge Quiz</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">⚠️</div>
+        <h1>Quiz Already Completed</h1>
+        <p class="username">Hi <%= username %>!</p>
+        
+        <div class="error-message">
+            <h2>You have already attempted the quiz!</h2>
+            <p>Each user can only take the quiz once per session.</p>
+        </div>
+        
+        <div class="btn-container">
+            <a href="/login" class="btn btn-primary">Login Again</a>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
